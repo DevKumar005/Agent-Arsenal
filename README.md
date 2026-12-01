@@ -1,9 +1,6 @@
 <h1 align="center">Agent Arsenal</h1>
-<p align="center">
- <a href="https://m8ven.ai/mcp/devkumar005/agent-arsenal?s=readme">
- <img src="https://m8ven.ai/badge/mcp/devkumar005/agent-arsenal" alt="M8ven Score" />
- </a>
-</p>
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/devkumar005-agent-arsenal-utkfcz?v=d9f9e8a07cd8b9d74505d85ef0bccc2e)](https://m8ven.ai/mcp/devkumar005-agent-arsenal-utkfcz?s=readme)
 
 **Equip the right skill, not the whole armory.**  
 
