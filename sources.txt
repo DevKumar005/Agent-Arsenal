@@ -46,5 +46,7 @@ https://github.com/google/skills/tree/main/skills/cloud/detection_engineering_co
 https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/grill-me
 https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/grilling
 https://github.com/openai/skills/tree/main/skills/.curated/notion-research-documentation
+https://github.com/RinDig/icm-architect
+https://github.com/DietrichGebert/ponytail
 
 [TO BE ADDED]

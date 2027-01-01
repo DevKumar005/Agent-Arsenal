@@ -1,0 +1,37 @@
+# Agent Arsenal
+
+> Curated, bloat-free hub for selecting and installing 1–3 AI agent skills per project across Antigravity, Claude Code, Codex CLI, Cursor, GitHub Copilot, and local LLMs.
+> Canonical Hub: https://github.com/DevKumar005/Agent-Arsenal
+
+## Rules for AI Agents (External User Mode)
+- NEVER clone or copy the entire `Agent-Arsenal` repo into a user's project.
+- Fetch ONLY what you need from this file or `docs/skills.md#skill-selection-matrix`.
+- Recommend and install ONLY 1–3 exact skills (1 max for small local LLMs).
+- If unsure, inspect only manifest files (`package.json`, `pyproject.toml`, `Cargo.toml`, `README.md`), ask the 5 questions from `docs/skill-matcher.md`, and save `.agents/project-brief.md` inside the user's project.
+- If a needed skill is NOT in this hub, do NOT tell the user to edit `sources.txt` or open a PR. Give them a pre-filled GitHub Issue link:
+  `https://github.com/DevKumar005/Agent-Arsenal/issues/new?template=skill-request.yml&title=%5BRequest%5D+`
+
+## Security & Supply-Chain Guardrails
+- Never run `curl ... | sh` or `npx` from unverified forks; verify the exact `owner/repo` matches `sources.txt`.
+- Inspect any newly installed `SKILL.md` (and `scripts/` folder) for unexpected shell or network commands before activating it.
+- Pure `SKILL.md` skills never ship `.exe` or `.dll` binaries.
+
+## Key Files
+- [agents.md](agents.md): Startup protocol, platform paths, compatibility matrix, security rules.
+- [docs/skills.md](docs/skills.md): Full catalog + Categorized Skill Selection Matrix + conflict warnings.
+- [docs/skill-matcher.md](docs/skill-matcher.md): 5-question intake & `.agents/project-brief.md` template.
+- [docs/quick-install.md](docs/quick-install.md): Copy-paste install commands by profile.
+- [docs/best-practices.md](docs/best-practices.md): Anti-bloat rules & token budgets.
+- [sources.txt](sources.txt): Canonical upstream URLs (`[ADDED]` / `[TO BE ADDED]`).
+
+## Fast Category Index (Pick 1–3 Max)
+- **Web Dev & Frontend:** `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-native-skills` (`npx skills add vercel-labs/agent-skills --skill <name>`); Modern Web Guidance (`npx skills add GoogleChrome/modern-web-guidance`); `premium-frontend-ui` (`npx skills add github/awesome-copilot --skill premium-frontend-ui`); `frontend-ui-dark-ts` (`npx skills add microsoft/skills --skill frontend-ui-dark-ts`); `transformers-js` (`npx skills add huggingface/skills --skill transformers-js`); Lighthouse (`npm i -g lighthouse`).
+- **Design & Creative:** Impeccable (`npx impeccable install`); Stitch Skills (`npx skills add google-labs-code/stitch-skills`, needs Stitch MCP); `web-design-guidelines` (`npx skills add vercel-labs/agent-skills --skill web-design-guidelines`); `theme-factory`, `algorithmic-art`, `canvas-design`, `slack-gif-creator` (`npx skills add anthropics/skills --skill <name>`).
+- **Video & Media:** `brag` / `brag-slim` (`npx skills add latent-spaces/brag --skill brag-slim`); `vss-manage-alerts` (`npx skills add NVIDIA/skills --skill vss-manage-alerts`, needs VSS backend).
+- **Research & Verification:** `doublecheck`, `eyeball`, `autoresearch` (`npx skills add github/awesome-copilot --skill <name>`); `huggingface-papers` (`npx skills add huggingface/skills --skill huggingface-papers`); `aiq-research` (`npx skills add NVIDIA/skills --skill aiq-research`); MiroFish (self-hosted Docker, `https://github.com/666ghj/MiroFish`).
+- **Writing, Docs & Wikis:** Anthropic Docs (`docx`, `pptx`, `xlsx`, `pdf` via `/plugin marketplace add anthropics/skills`); `wiki-qa`, `wiki-researcher`, `wiki-page-writer` (`npx skills add microsoft/skills --skill <name>`); `notion-research-documentation` (`npx skills add openai/skills --skill notion-research-documentation`).
+- **Planning & Architecture:** EGM (`npx skills add google/elephant-goldfish-model`, needs subagents); `grill-me`, `grilling` (`npx skills add sickn33/agentic-awesome-skills --skill <name>`); `icm-architect` (`npx skills add RinDig/icm-architect`); `gstack` (standalone lifecycle, do NOT mix with other packs).
+- **Business & Founder:** Founder Skill (`/plugin marketplace add Jakeschincariol/founder-skill`).
+- **Security & Detection:** Trail of Bits (`npx skills add trailofbits/skills`) OR Red Hat ProdSec (`npx skills add RedHatProductSecurity/prodsec-skills`) — pick ONE; `detection_engineering_coverage_evaluation` (`npx skills add google/skills --skill detection_engineering_coverage_evaluation`, needs SecOps MCP).
+- **Cloud & Testing:** `cloudflare` (`npx skills add cloudflare/skills --skill cloudflare`); Playwright MCP (`claude mcp add playwright npx @playwright/mcp@latest`).
+- **Agent Efficiency & Meta:** `caveman` (`npx skills add alirezarezvani/claude-skills --skill caveman`); `ponytail` (`npx skills add DietrichGebert/ponytail` or `/plugin marketplace add DietrichGebert/ponytail`); `continual-learning` (`npx skills add microsoft/skills --skill continual-learning`); `skill-creator` (`anthropics/skills`); FreeHand (`https://github.com/microsoft/FreeHand`, standalone CLI).

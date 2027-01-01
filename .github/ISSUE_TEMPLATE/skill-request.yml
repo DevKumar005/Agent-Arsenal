@@ -1,0 +1,63 @@
+name: Skill or Feature Request
+description: Suggest a new AI agent skill, plugin, MCP server, or hub improvement
+title: "[Request] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a skill! This hub is maintainer-curated to keep it bloat-free. Fill out the fields below and the maintainer will review and add it if it fits.
+
+  - type: input
+    id: repo_url
+    attributes:
+      label: Skill / Repository URL
+      description: Paste the exact upstream GitHub repository or documentation URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Primary Category
+      description: Which category does this skill belong to?
+      options:
+        - Web Development & Frontend
+        - Design, UI/UX & Creative
+        - Video, Media & Launch Demos
+        - Research & Verification
+        - Writing, Docs & Wikis
+        - Planning & Architecture
+        - Business & Founder Strategy
+        - Security & Detection
+        - Cloud, Infra & Testing
+        - Agent Meta & Efficiency
+        - Hub Improvement / Bug
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Supported Platforms
+      description: Select all platforms where this skill works
+      options:
+        - label: Antigravity
+        - label: Claude Code
+        - label: OpenAI Codex CLI
+        - label: Cursor
+        - label: GitHub Copilot
+        - label: Local LLMs (Ollama / LM Studio)
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What does it do, and when should it NOT be used?
+      description: Brief summary of what problem it solves, install command (if known), and any conflicts or limitations
+      placeholder: |
+        - What it does: ...
+        - Install command: npx skills add ...
+        - When NOT to use / conflicts: ...
+    validations:
+      required: true

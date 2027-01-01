@@ -1,22 +1,39 @@
-# 🤖 Platform Installation & Usage Guide
+# Platform Installation & Usage Guide
 
 > How to install and use Agent Skills on every major AI coding platform. See [sources.txt](sources.txt) for the master link list.
 
 ---
 
-## 🚦 Agent Startup Protocol (Read First)
+## Agent Startup Protocol (Read First)
 
-When an AI agent accesses this folder:
+When an AI agent accesses this repository (either via its GitHub link or locally):
 
-1. **Ask the user first (saves tokens):** Before reading `skills.md` or fetching links, ask whether the user wants to:
-   - **Check & update:** Ask if they have any new skill/plugin link(s) to add to `[TO BE ADDED]` in `sources.txt` first; if yes, add them, then inspect `[TO BE ADDED]`, verify `[ADDED]` source links for command/doc updates, and check locally installed skills for updates; **OR**
-   - **Direct work / install:** Ask **what kind of work they are doing** (category: Web Dev, Design/Creative, Video/Media, Research/Verification, Writing/Docs, Planning/Architecture, Business/Founder, Security, Cloud/Testing, or Agent Meta/Efficiency), then look up **only that category** in the [Categorized Skill Selection Matrix](skills.md#skill-selection-matrix) and return the exact 1–3 skills — **never list all skills at once.**
-2. **Process `[TO BE ADDED]` in `sources.txt` before other files:** If new links are present (and user wants sync/update), document them across `README.md`, `skills.md`, `agents.md`, `quick-install.md`, and `best-practices.md` matching their existing format, then move them to `[ADDED]`.
-3. **Only read what the task needs:** After `[TO BE ADDED]` is handled, read only the relevant files (`skills.md`, `skill-matcher.md`, `quick-install.md`, `best-practices.md`) for the user's goal.
-4. **Matching skills to a user's separate project:**
-   - **Experienced user (already knows what they want):** Install or give the exact commands from `quick-install.md` / `skills.md` immediately — **do not** run `skill-matcher.md` or create a brief.
-   - **Stuck or unsure user:** Follow [skill-matcher.md](skill-matcher.md) — inspect manifest files or run the 5-question intake, save `.agents/project-brief.md` inside *their project*, and match against the Skill Selection Matrix in `skills.md`.
-5. **Periodic update & safety checks:** When updating, verify `[ADDED]` source links for changed commands/deprecations, check the canonical upstream hub (`https://github.com/DevKumar005/Agent-Arsenal`) for newly curated entries if applicable, and run platform update checks (`npx skills update`, `agy plugin list`, etc.) on installed skills.
+### 1. External User Mode (Default — User Pasted the Repo Link)
+If the user is working on their own project and pasted `https://github.com/DevKumar005/Agent-Arsenal`:
+
+1. **NEVER clone or download the whole `Agent-Arsenal` folder** into the user's project. Fetch only what you need (e.g., `llms.txt`, `docs/skill-matcher.md`, `docs/skills.md`, or `docs/quick-install.md`).
+2. **Do NOT tell the user to edit `sources.txt` or open a PR.** This hub is maintainer-curated; users cannot add skills themselves.
+3. **Match only what they need (1–3 skills max):**
+   - **If they already named a skill or category:** Look up **only that category** in the [Categorized Skill Selection Matrix](docs/skills.md#skill-selection-matrix) (or [docs/quick-install.md](docs/quick-install.md)) and give/run the exact install command(s) for **only** those 1–3 skills. **Never dump the whole catalog.**
+   - **If they are unsure or starting fresh:** Inspect **only** their project's manifest/config files (`package.json`, `pyproject.toml`, `Cargo.toml`, `README.md`), ask the **5 short questions** from [docs/skill-matcher.md](docs/skill-matcher.md) for anything unclear, save `.agents/project-brief.md` inside *their project*, and install **only** the 1–3 matched skills.
+4. **If the skill they need is NOT in Agent Arsenal:**
+   - Give them a **pre-filled GitHub Issue link** so they can request it in one click:
+     `https://github.com/DevKumar005/Agent-Arsenal/issues/new?template=skill-request.yml&title=%5BRequest%5D+`
+   - Optionally suggest `npx skills find <keyword>` if they need an immediate workaround.
+
+### 2. Maintainer Mode (Repo Owner Only)
+Only when you are opened **directly inside the local `Agent-Arsenal` workspace** and the owner explicitly asks to add/update sources:
+- Process `[TO BE ADDED]` in `sources.txt`, document them across `README.md`, `llms.txt`, `docs/skills.md`, `agents.md`, `docs/quick-install.md`, and `docs/best-practices.md`, then move them to `[ADDED]`.
+- Periodically verify `[ADDED]` source links for changed commands/deprecations and run `npx skills update` / `agy plugin list`.
+
+---
+
+## Security & Supply-Chain Trust
+
+Before installing or activating any skill:
+- **Verify exact `owner/repo`:** Never run `curl ... | sh` or `npx` from unverified forks. Always confirm the `owner/repo` matches [sources.txt](sources.txt).
+- **Inspect before activating:** Read newly installed `SKILL.md` files (and any `scripts/` folder) for unexpected shell, filesystem, or network commands.
+- **No native binaries:** Pure `SKILL.md` skills never ship `.exe` or `.dll` files. If a copy includes executables, do not run it.
 
 ---
 
@@ -329,7 +346,7 @@ mkdir -p .github/skills/my-skill
 
 ## Local LLMs (Ollama / LM Studio)
 
-> ⚠️ **Critical Consideration:** Local models (8B-32B parameters) have much smaller context windows and weaker instruction-following than cloud models. Skill management is MORE important here, not less.
+> **Critical Consideration:** Local models (8B-32B parameters) have much smaller context windows and weaker instruction-following than cloud models. Skill management is MORE important here, not less.
 
 ### LM Studio
 
@@ -400,17 +417,17 @@ print(response['message']['content'])
 
 | Feature | Antigravity | Claude Code | Codex CLI | Cursor | Copilot | LM Studio | Ollama |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Native SKILL.md support | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | Via harness |
-| `npx skills` CLI | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
-| Plugin marketplace | ✅ | ✅ | ⚠️ | ❌ | ✅ | ❌ | ❌ |
-| MCP server support | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ | ❌ |
-| Subagent spawning | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Progressive disclosure | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | Manual |
-| Code execution sandbox | ✅ | ✅ | ✅ | ✅ | ⚠️ | ❌ | ❌ |
+| Native SKILL.md support | Yes | Yes | Yes | Yes | Yes | Yes | Via harness |
+| `npx skills` CLI | Yes | Yes | Yes | Yes | Yes | No | No |
+| Plugin marketplace | Yes | Yes | Partial | No | Yes | No | No |
+| MCP server support | Yes | Yes | Yes | Yes | Yes | Partial | No |
+| Subagent spawning | Yes | Yes | Yes | No | No | No | No |
+| Progressive disclosure | Yes | Yes | Yes | Yes | Yes | Yes | Manual |
+| Code execution sandbox | Yes | Yes | Yes | Yes | Partial | No | No |
 | Context window | 1M+ | 200K+ | 200K+ | 200K+ | 128K+ | 8-128K | 8-128K |
 | Max recommended skills | 15-20 | 15-20 | 10-15 | 10-15 | 10-15 | 3-5 | 1-3 |
 
-**Legend:** ✅ Full support | ⚠️ Partial/limited | ❌ Not supported
+**Legend:** Yes Full support | Partial/limited | No Not supported
 
 ---
 
@@ -440,34 +457,36 @@ Enables `lighthouse_audit` commands and live page interaction. See your platform
 
 | Skill Collection | Antigravity | Claude Code | Codex CLI | Cursor | Copilot | Local LLMs |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Vercel Agent Skills | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Anthropic Document Skills | ✅ | ✅ (native) | ⚠️ | ⚠️ | ⚠️ | ❌ |
-| Anthropic Skill Creator | ✅ | ✅ (native) | ⚠️ | ⚠️ | ❌ | ❌ |
-| Elephant-Goldfish Model | ✅ | ✅ | ✅ | ⚠️ | ❌ | ❌ |
-| Modern Web Guidance | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Lighthouse (tool) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Stitch Skills (needs MCP) | ✅ | ✅ | ✅ | ✅ | ⚠️ | ❌ |
-| Red Hat ProdSec Skills | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ |
-| Trail of Bits Skills | ✅ | ✅ | ✅ | ⚠️ | ⚠️ | ❌ |
-| Playwright MCP | ✅ | ✅ | ✅ | ✅ | ⚠️ | ❌ |
-| Impeccable | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ |
-| gstack | ⚠️ | ✅ (primary) | ✅ | ⚠️ | ❌ | ❌ |
-| FreeHand (CLI harness) | N/A | N/A | N/A | N/A | N/A | ⚠️ (via API) |
-| MiroFish (simulation engine) | N/A | N/A | N/A | N/A | N/A | ⚠️ (via OpenAI-compat API) |
-| Founder Skill | ⚠️ | ✅ (primary) | ⚠️ | ⚠️ | ❌ | ❌ |
-| brag | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Microsoft Skills (`continual-learning`, `wiki-*`, `frontend-ui-dark-ts`) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| GitHub Awesome Copilot (`premium-frontend-ui`, `doublecheck`, `eyeball`, `autoresearch`) | ✅ | ✅ | ✅ | ✅ | ✅ (native) | ⚠️ (`eyeball` needs doc tools) |
-| Hugging Face Skills (`transformers-js`, `huggingface-papers`) | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ (needs web/API) |
-| NVIDIA Skills (`vss-manage-alerts`, `aiq-research`) | ✅ | ✅ | ✅ | ⚠️ | ⚠️ | ❌ (needs NVIDIA backend) |
-| Cloudflare Skills (`cloudflare`) | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ |
-| Google Cloud SecOps (`detection_engineering_coverage_evaluation`) | ⚠️ | ✅ | ⚠️ | ⚠️ | ⚠️ | ❌ (needs SecOps MCP) |
-| Agentic Awesome Skills (`grill-me`, `grilling`) | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ |
-| OpenAI Skills (`notion-research-documentation`) | ✅ | ✅ | ✅ | ⚠️ | ⚠️ | ❌ (needs Notion access) |
-| Claude Skills (`caveman`) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Vercel Agent Skills | Yes | Yes | Yes | Yes | Yes | Yes |
+| Anthropic Document Skills | Yes | Yes (native) | Partial | Partial | Partial | No |
+| Anthropic Skill Creator | Yes | Yes (native) | Partial | Partial | No | No |
+| Elephant-Goldfish Model | Yes | Yes | Yes | Partial | No | No |
+| Modern Web Guidance | Yes | Yes | Yes | Yes | Yes | Yes |
+| Lighthouse (tool) | Yes | Yes | Yes | Yes | Yes | Yes |
+| Stitch Skills (needs MCP) | Yes | Yes | Yes | Yes | Partial | No |
+| Red Hat ProdSec Skills | Yes | Yes | Yes | Yes | Yes | Partial |
+| Trail of Bits Skills | Yes | Yes | Yes | Partial | Partial | No |
+| Playwright MCP | Yes | Yes | Yes | Yes | Partial | No |
+| Impeccable | Yes | Yes | Yes | Yes | Yes | Partial |
+| gstack | Partial | Yes (primary) | Yes | Partial | No | No |
+| FreeHand (CLI harness) | N/A | N/A | N/A | N/A | N/A | Partial (via API) |
+| MiroFish (simulation engine) | N/A | N/A | N/A | N/A | N/A | Partial (via OpenAI-compat API) |
+| Founder Skill | Partial | Yes (primary) | Partial | Partial | No | No |
+| brag | Yes | Yes | Yes | Yes | Yes | No |
+| Microsoft Skills (`continual-learning`, `wiki-*`, `frontend-ui-dark-ts`) | Yes | Yes | Yes | Yes | Yes | No |
+| GitHub Awesome Copilot (`premium-frontend-ui`, `doublecheck`, `eyeball`, `autoresearch`) | Yes | Yes | Yes | Yes | Yes (native) | Partial (`eyeball` needs doc tools) |
+| Hugging Face Skills (`transformers-js`, `huggingface-papers`) | Yes | Yes | Yes | Yes | Yes | Partial (needs web/API) |
+| NVIDIA Skills (`vss-manage-alerts`, `aiq-research`) | Yes | Yes | Yes | Partial | Partial | No (needs NVIDIA backend) |
+| Cloudflare Skills (`cloudflare`) | Yes | Yes | Yes | Yes | Yes | Partial |
+| Google Cloud SecOps (`detection_engineering_coverage_evaluation`) | Partial | Yes | Partial | Partial | Partial | No (needs SecOps MCP) |
+| Agentic Awesome Skills (`grill-me`, `grilling`) | Yes | Yes | Yes | Yes | Yes | Partial |
+| OpenAI Skills (`notion-research-documentation`) | Yes | Yes | Yes | Partial | Partial | No (needs Notion access) |
+| Claude Skills (`caveman`) | Yes | Yes | Yes | Yes | Yes | Yes |
+| `icm-architect` | Yes | Yes | Yes | Yes | Yes | Yes |
+| Ponytail | Yes | Yes (native) | Yes (plugin) | Partial (rules + hooks) | Partial (`AGENTS.md` rules) | Yes (`AGENTS.md` compact) |
 
-**Legend:** ✅ Works fully | ⚠️ Works with limitations (may lack sandbox/MCP/subagents) | ❌ Not compatible
+**Legend:** Yes Works fully | Partial Works with limitations (may lack sandbox/MCP/subagents) | No Not compatible
 
 ---
 
-*See [best-practices.md](best-practices.md) for how to combine skills effectively across platforms.*
+*See [docs/best-practices.md](docs/best-practices.md) for how to combine skills effectively across platforms.*

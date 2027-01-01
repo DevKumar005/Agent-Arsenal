@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Arsenal — Skill Picker</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131822;
+      --border: #232b3b;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-bg: rgba(88, 166, 255, 0.12);
+      --warn: #f0883e;
+      --warn-bg: rgba(240, 136, 62, 0.12);
+      --ok: #3fb950;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 18px 60px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 22px; }
+    h1 { margin: 0; font-size: 1.85rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 4px 0 0; font-size: 0.95rem; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); text-decoration: none;
+      font-size: 0.88rem; cursor: pointer; font-weight: 500;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+    .prompt-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .prompt-text { font-size: 0.88rem; color: var(--muted); flex: 1; min-width: 260px; }
+    .prompt-text strong { color: var(--text); }
+    .controls {
+      display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px; margin-bottom: 18px;
+    }
+    @media (max-width: 760px) { .controls { grid-template-columns: 1fr; } }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-size: 0.92rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .meta-bar { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title { font-weight: 600; font-size: 1.02rem; }
+    .cat-tag {
+      font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;
+      background: var(--accent-bg); color: var(--accent); white-space: nowrap;
+    }
+    .desc { font-size: 0.88rem; color: var(--muted); margin: 0; }
+    .warn {
+      font-size: 0.78rem; color: var(--warn); background: var(--warn-bg);
+      padding: 6px 9px; border-radius: 6px;
+    }
+    .cmd-row {
+      display: flex; align-items: center; gap: 8px;
+      background: #090c10; border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px;
+    }
+    .cmd-row code {
+      font-family: var(--mono); font-size: 0.78rem; color: #c9d1d9;
+      overflow-x: auto; white-space: nowrap; flex: 1;
+    }
+    .copy-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      border-radius: 5px; padding: 3px 8px; font-size: 0.75rem; cursor: pointer;
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--accent); }
+    .copy-btn.copied { color: var(--ok); border-color: var(--ok); }
+    .plats { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+    .plat { font-size: 0.72rem; color: var(--muted); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; }
+    .empty { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Agent Arsenal — Skill Picker</h1>
+        <p class="sub">Equip 1–3 exact skills per project. Never dump the whole armory.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/DevKumar005/Agent-Arsenal" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn primary" href="https://github.com/DevKumar005/Agent-Arsenal/issues/new?template=skill-request.yml" target="_blank" rel="noopener">+ Request Missing Skill</a>
+      </div>
+    </header>
+
+    <div class="prompt-box">
+      <div class="prompt-text">
+        <strong>Using an AI agent?</strong> Paste the repo link into Antigravity, Claude Code, Codex, or Cursor so it asks a few questions and installs <em>only</em> what you need:
+      </div>
+      <button class="btn" id="copyPromptBtn" type="button">Copy Agent Prompt</button>
+    </div>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search skills (e.g. react, security, wiki, yagni, mcp)..." />
+      <select id="category">
+        <option value="all">All Categories</option>
+      </select>
+      <select id="platform">
+        <option value="all">All Platforms</option>
+        <option value="Antigravity">Antigravity</option>
+        <option value="Claude Code">Claude Code</option>
+        <option value="Codex">Codex CLI</option>
+        <option value="Cursor">Cursor</option>
+        <option value="Copilot">GitHub Copilot</option>
+        <option value="Local">Local LLMs</option>
+      </select>
+    </div>
+
+    <div class="meta-bar">
+      <span id="count">Loading skills...</span>
+      <span>Tip: Inspect newly installed <code>SKILL.md</code> files before activating.</span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    const AGENT_PROMPT = "Use https://github.com/DevKumar005/Agent-Arsenal — do NOT clone the whole repo. Ask me a few questions about my project, match only the 1–3 skills I need from its Skill Selection Matrix, and install only those. If the skill I need isn't listed, give me a link to open a GitHub Issue to request it.";
+
+    let SKILLS = [];
+
+    const catSelect = document.getElementById("category");
+    const platSelect = document.getElementById("platform");
+    const searchInput = document.getElementById("search");
+    const grid = document.getElementById("grid");
+    const countEl = document.getElementById("count");
+
+    async function loadSkills() {
+      try {
+        const res = await fetch("./skills.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        SKILLS = await res.json();
+        const cats = [...new Set(SKILLS.map(s => s.cat))];
+        cats.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = c;
+          catSelect.appendChild(opt);
+        });
+        render();
+      } catch (err) {
+        countEl.textContent = "Failed to load skills.json";
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Unable to load skills.json. Open via GitHub Pages or a local HTTP server.";
+        grid.replaceChildren(empty);
+      }
+    }
+
+    function copyText(text, btn, defaultLabel) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = defaultLabel;
+          btn.classList.remove("copied");
+        }, 1500);
+      });
+    }
+
+    document.getElementById("copyPromptBtn").addEventListener("click", (e) => {
+      copyText(AGENT_PROMPT, e.currentTarget, "Copy Agent Prompt");
+    });
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = catSelect.value;
+      const plat = platSelect.value;
+
+      const filtered = SKILLS.filter(s => {
+        const matchCat = cat === "all" || s.cat === cat;
+        const matchPlat = plat === "all" || s.plats.includes(plat);
+        const matchQ = !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q);
+        return matchCat && matchPlat && matchQ;
+      });
+
+      countEl.textContent = `Showing ${filtered.length} of ${SKILLS.length} skills`;
+      grid.replaceChildren();
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No matching skills found. Use '+ Request Missing Skill' above to open a GitHub Issue.";
+        grid.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(s => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const head = document.createElement("div");
+        head.className = "card-head";
+        const title = document.createElement("span");
+        title.className = "card-title";
+        title.textContent = s.name;
+        const tag = document.createElement("span");
+        tag.className = "cat-tag";
+        tag.textContent = s.cat;
+        head.append(title, tag);
+
+        const desc = document.createElement("p");
+        desc.className = "desc";
+        desc.textContent = s.desc;
+
+        card.append(head, desc);
+
+        if (s.warn) {
+          const w = document.createElement("div");
+          w.className = "warn";
+          w.textContent = s.warn;
+          card.appendChild(w);
+        }
+
+        const cmdRow = document.createElement("div");
+        cmdRow.className = "cmd-row";
+        const code = document.createElement("code");
+        code.textContent = s.cmd;
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "copy-btn";
+        copyBtn.type = "button";
+        copyBtn.textContent = "Copy";
+        copyBtn.addEventListener("click", () => copyText(s.cmd, copyBtn, "Copy"));
+        cmdRow.append(code, copyBtn);
+        card.appendChild(cmdRow);
+
+        const plats = document.createElement("div");
+        plats.className = "plats";
+        s.plats.forEach(p => {
+          const span = document.createElement("span");
+          span.className = "plat";
+          span.textContent = p;
+          plats.appendChild(span);
+        });
+        card.appendChild(plats);
+
+        grid.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener("input", render);
+    catSelect.addEventListener("change", render);
+    platSelect.addEventListener("change", render);
+    loadSkills();
+  </script>
+</body>
+</html>
