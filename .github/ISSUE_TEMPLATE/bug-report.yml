@@ -1,0 +1,42 @@
+name: Bug Report
+description: Report a broken link, wrong install command, or issue with the Skill Picker site or docs
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Fill out the details below so we can fix it quickly.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did you encounter the bug?
+      options:
+        - Skill Picker Website (GitHub Pages)
+        - Broken Upstream Link / 404
+        - Incorrect Install Command / Platform Info
+        - Documentation (README, agents.md, docs/)
+        - Install Scripts (arsenal.sh / arsenal.ps1)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue, expected behavior, and any relevant skill name or URL.
+      placeholder: |
+        - What I saw: ...
+        - What I expected: ...
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser / Platform (optional)
+      description: If this is a website or CLI issue, let us know your browser, OS, or AI coding tool.
+      placeholder: e.g., Chrome on Windows, Antigravity, Claude Code
+    validations:
+      required: false
